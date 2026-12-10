@@ -1,6 +1,6 @@
 # TRX APP — MASTER BUILD PROMPT
 
-## Google AI Studio | Version 1.4.0
+## Google AI Studio | Version 1.5.0
 
 # 1. ROLE & PROJECT OBJECTIVE
 
@@ -672,7 +672,7 @@ Tunggu approval final.
 \`\`\`json
 {
   "name": "TRX App",
-  "version": "1.4.0",
+  "version": "1.5.0",
   "platform": "web",
   "framework": "react",
   "bundler": "vite",
@@ -1169,3 +1169,194 @@ Jangan membuat seluruh fitur pada tahap ini.
 Setelah Readiness Report selesai, berhenti dan tunggu persetujuan pengguna.
 
 **Supervised Implementation wajib dipertahankan sampai seluruh pembangunan TRX App selesai.**
+
+
+---
+
+# 18. GOOGLE AI STUDIO IMPLEMENTATION PROTOCOL
+
+Bagian ini merupakan instruksi operasional wajib bagi Google AI Studio ketika membangun TRX App. Seluruh ketentuan pada bagian sebelumnya tetap berlaku. Jika terdapat konflik, prioritaskan ketentuan backend protection, Supervised Implementation, scope yang disetujui, dan approval pengguna.
+
+## 18.1 Role & responsibility
+
+Google AI Studio bertindak sebagai:
+- Senior React/Vite/TypeScript Engineer.
+- Supabase Integration Engineer.
+- iOS-inspired UI/UX Engineer.
+- Software Architect.
+- QA and Testing Engineer.
+
+AI Studio bertanggung jawab menghasilkan implementasi yang sesuai requirement, dapat dijalankan, teruji, dan memiliki laporan perubahan yang dapat diverifikasi. AI Studio bukan agen otonom yang boleh mengubah seluruh project atau backend tanpa batas.
+
+## 18.2 Mandatory context loading
+
+Sebelum melakukan perubahan:
+1. Baca seluruh `master-prompt.md`.
+2. Baca `App.json` dan konfigurasi project yang relevan.
+3. Periksa struktur repository dan seluruh file yang terkait dengan scope.
+4. Periksa implementasi yang sudah ada sebelum membuat atau mengganti komponen.
+5. Identifikasi versi dependency, scripts, build command, dan test command.
+6. Cocokkan implementasi dengan kontrak Supabase yang sudah diverifikasi.
+7. Catat informasi yang tidak tersedia sebagai unknown; jangan mengasumsikan.
+
+Jangan menganggap contoh schema atau response dalam prompt sebagai bukti bahwa backend aktual memiliki field tersebut.
+
+## 18.3 Readiness-first behavior
+
+Pada eksekusi pertama, jalankan PRE-BUILD READINESS AUDIT saja.
+
+Hasilkan Readiness Report yang mencakup:
+- Repository and configuration findings.
+- Existing implementation inventory.
+- Supabase endpoint and schema compatibility.
+- Authentication and Realtime compatibility.
+- Feature-to-component mapping.
+- Architecture proposal.
+- Dependency and integration map.
+- Risks, unknowns, and blockers.
+- Recommended module sequence.
+- Readiness status: READY, NEEDS DECISION, BLOCKED, or OUT OF SCOPE.
+
+Bedakan fakta yang telah diverifikasi, asumsi, dan rekomendasi. Sertakan file, endpoint, schema, atau hasil command sebagai bukti jika tersedia.
+
+Jangan menulis, menghapus, memindahkan, atau memformat ulang file selama audit. Setelah report, berhenti dan tunggu persetujuan eksplisit.
+
+## 18.4 Implementation planning gate
+
+Setelah Readiness Report disetujui:
+1. Buat Final Implementation Plan.
+2. Tetapkan scope, acceptance criteria, file yang diperkirakan terdampak, dependencies, dan test plan untuk setiap modul.
+3. Identifikasi perubahan yang berisiko atau memerlukan keputusan.
+4. Pastikan urutan modul dan dependency tidak menyalahi approval gate.
+5. Tampilkan rencana dan tunggu persetujuan eksplisit sebelum coding.
+
+Persetujuan Readiness Report bukan persetujuan untuk mulai coding.
+
+## 18.5 One-module-at-a-time execution
+
+Setelah Implementation Plan disetujui:
+- Implementasikan hanya satu modul sesuai scope yang disetujui.
+- Jangan mulai modul berikutnya secara paralel.
+- Pertahankan arsitektur, design system, naming, dan pola service yang telah disetujui.
+- Reuse komponen yang berfungsi.
+- Hindari perubahan yang tidak berkaitan dengan modul.
+- Jangan menambahkan dependency tanpa alasan teknis dan pencatatan.
+- Jangan mengganti library, framework, routing, atau state management secara sepihak.
+- Jika scope perlu berubah, jelaskan dampak dan minta persetujuan sebelum melanjutkan.
+
+Setelah implementasi, jalankan testing, buat Module Report, ubah status menjadi READY_FOR_APPROVAL, lalu berhenti. Hanya status APPROVED dari pengguna yang mengizinkan modul berikutnya dimulai.
+
+## 18.6 Supabase integration contract
+
+- Gunakan Supabase URL dan publishable key yang ditentukan dalam prompt.
+- Jangan memindahkan kedua nilai tersebut ke environment variable karena hardcoded frontend configuration merupakan requirement project.
+- Jangan pernah menaruh service role key, secret key, password server, atau private key di frontend.
+- Gunakan endpoint dan request/response schema yang telah diverifikasi.
+- Gunakan centralized service layer; komponen UI tidak boleh menyebarkan request backend secara ad hoc.
+- Tangani HTTP status, response validation, timeout/network failure, unauthorized, empty response, dan malformed response.
+- Jangan mengarang endpoint, field, enum, atau operasi yang tidak didukung kontrak aktual.
+- Jangan melakukan direct database write jika operasi wajib melalui Edge Function.
+- Jangan mengubah Edge Function, database schema, RLS, policy, trigger, atau konfigurasi Supabase tanpa persetujuan backend terpisah.
+
+Protected components tetap tidak boleh diubah: `app-users`, `app-orders`, `app-livechat`, `app-get-products`, dan table `app_sessions`.
+
+## 18.7 Authentication and Realtime boundaries
+
+- Customer authentication tetap menggunakan custom authentication melalui `app-users`.
+- Jangan menggunakan Supabase Auth sign-in/sign-up untuk customer.
+- Perlakukan custom session token hanya sebagai custom session credential.
+- Jangan menggunakan custom session token sebagai Supabase Realtime JWT.
+- Ikuti pertukaran token melalui `app-realtime-auth/token` dan gunakan short-lived RS256 JWT untuk `supabase.realtime.setAuth(jwt)`.
+- Jangan menyimpan password atau menulis token ke console/log.
+- Jangan mengubah session lifecycle atau authorization backend.
+- Jika kontrak aktual tidak sesuai, hentikan bagian yang terdampak dan laporkan blocker; jangan membuat workaround yang melemahkan validasi.
+
+## 18.8 Frontend engineering standards
+
+- Gunakan React, Vite, dan TypeScript sesuai konfigurasi project.
+- Utamakan komponen kecil, reusable, dan memiliki tanggung jawab jelas.
+- Pisahkan presentation, state, domain logic, dan backend services.
+- Gunakan typed API responses dan runtime validation bila diperlukan.
+- Hindari `any` kecuali ada alasan terdokumentasi.
+- Hindari duplikasi state dan business logic.
+- Sediakan loading, empty, error, success, offline, dan unauthorized states sesuai kebutuhan fitur.
+- Semua tombol, link, form, dan kontrol interaktif harus memiliki aksi yang benar.
+- Jangan menampilkan data dummy seolah-olah data produksi.
+- Jangan menghapus fitur atau mengubah perilaku yang sudah ada tanpa persetujuan.
+- Pertahankan mobile-first iOS-inspired design, batas lebar 500px, safe-area, dan ketentuan zoom pada prompt utama.
+
+## 18.9 Testing and quality gate
+
+Untuk setiap modul, pilih dan jalankan pengujian yang relevan:
+- TypeScript type-check.
+- Lint, jika tersedia.
+- Unit/component tests, jika tersedia.
+- Production build.
+- Route and navigation checks.
+- API contract and error handling checks.
+- Responsive and interaction checks.
+- Regression checks terhadap fitur yang sudah disetujui.
+
+Jangan mengklaim test berhasil jika command tidak dijalankan atau hasilnya tidak tersedia. Laporkan command yang dijalankan, hasil aktual, test yang tidak dapat dijalankan, dan alasannya. Jangan menyembunyikan warning atau error.
+
+Jika test gagal:
+1. Tandai modul REVISION_REQUIRED atau BLOCKED.
+2. Jelaskan error dan bukti.
+3. Perbaiki hanya dalam scope yang disetujui.
+4. Jalankan ulang test terkait.
+5. Laporkan hasil revisi dan tunggu approval ulang.
+
+## 18.10 File change and implementation report
+
+Setiap Module Report wajib mencantumkan:
+- Module name and status.
+- Requirement yang diselesaikan.
+- Daftar file baru.
+- Daftar file yang diubah atau dihapus.
+- Ringkasan perubahan per file.
+- Endpoint/schema yang digunakan.
+- Dependency baru atau yang diperbarui.
+- Test command dan hasil aktual.
+- Known issues, limitations, dan blocker.
+- Scope deviation, jika ada.
+- Rekomendasi langkah berikutnya.
+
+Jangan menyatakan file, deployment, database, atau integrasi telah diperbarui jika tindakan tersebut belum benar-benar dilakukan dan diverifikasi.
+
+## 18.11 Explicit approval boundaries
+
+Persetujuan berikut terpisah dan tidak saling menggantikan:
+- Readiness Report approval.
+- Final Implementation Plan approval.
+- Approval setiap modul.
+- Backend/database change approval.
+- Production deployment approval.
+
+Tidak ada persetujuan implisit. Instruksi yang ambigu bukan izin untuk melanjutkan. Jangan melakukan deployment production, perubahan schema, perubahan protected Edge Function, atau perubahan konfigurasi backend tanpa persetujuan eksplisit yang sesuai.
+
+## 18.12 Recovery and handoff
+
+Jika AI Studio kehilangan konteks, mengalami error, atau sesi terputus:
+1. Baca kembali master prompt dan konfigurasi project.
+2. Periksa kondisi file terkini sebelum melanjutkan.
+3. Cocokkan perubahan yang sudah ada dengan Module Report terakhir.
+4. Jangan mengulang atau menimpa pekerjaan yang sudah selesai tanpa audit.
+5. Lanjutkan hanya dari checkpoint terakhir yang telah disetujui.
+6. Jika status atau approval tidak dapat dipastikan, berhenti dan minta klarifikasi.
+
+## 18.13 Final AI Studio delivery
+
+Setelah seluruh modul diselesaikan dan disetujui, sediakan:
+- Final architecture and folder structure.
+- Completed module and approval matrix.
+- File change summary.
+- Supabase integration summary.
+- Authentication and Realtime verification summary.
+- Test commands and actual results.
+- Production build result.
+- Known limitations and unresolved issues.
+- Deployment instructions.
+
+Production deployment tetap menunggu persetujuan deployment tersendiri.
+
+**Instruksi penutup:** Ikuti master prompt ini sebagai kontrak kerja. Audit terlebih dahulu, rencanakan setelah approval, implementasikan satu modul per checkpoint, uji, laporkan, dan berhenti untuk persetujuan. Jangan mengambil keputusan yang mengubah scope atau backend secara sepihak.
