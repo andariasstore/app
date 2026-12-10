@@ -169,7 +169,6 @@
       "name": "LivechatPage",
       "path": "/livechat",
       "layout": "StandaloneLayout",
-      "bottomNav": true,
       "bottomAction": {
         "content": "Message input",
         "actions": [
