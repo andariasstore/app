@@ -1,0 +1,169 @@
+
+{
+  "app": {
+    "name": "My App",
+    "version": "1.2.0",
+    "description": "Mobile-first web application",
+    "platform": "web",
+    "framework": "react",
+    "build": "vite",
+    "language": "typescript"
+  },
+  "settings": {
+    "layout": {
+      "mode": "mobile",
+      "maxWidth": 500,
+      "height": "100%",
+      "header": true,
+      "bottomNav": true
+    },
+    "theme": {
+      "mode": "light",
+      "primaryColor": "#2563EB"
+    }
+  },
+  "navigation": {
+    "type": "bottom",
+    "items": [
+      {
+        "id": "home",
+        "label": "Home",
+        "path": "/"
+      },
+      {
+        "id": "shop",
+        "label": "Shop",
+        "path": "/shop"
+      },
+      {
+        "id": "livechat",
+        "label": "Livechat",
+        "path": "/livechat"
+      }
+    ]
+  },
+  "header": {
+    "enabled": true,
+    "items": [
+      {
+        "id": "app",
+        "label": "My App"
+      },
+      {
+        "id": "cart",
+        "label": "Cart",
+        "path": "/cart"
+      },
+      {
+        "id": "profile",
+        "label": "Profile",
+        "path": "/profile"
+      }
+    ]
+  },
+  "layouts": {
+    "main": {
+      "name": "MainLayout",
+      "components": [
+        "Header",
+        "Content",
+        "BottomNav"
+      ]
+    },
+    "standalone": {
+      "name": "StandaloneLayout",
+      "components": [
+        "HeaderStandalone",
+        "Content",
+        "BottomAction"
+      ],
+      "bottomAction": "optional"
+    }
+  },
+  "pages": [
+    {
+      "id": "home",
+      "name": "HomePage",
+      "path": "/",
+      "layout": "main"
+    },
+    {
+      "id": "shop",
+      "name": "ShopPage",
+      "path": "/shop",
+      "layout": "main"
+    },
+    {
+      "id": "product",
+      "name": "ProductPage",
+      "path": "/product/:id",
+      "layout": "standalone"
+    },
+    {
+      "id": "cart",
+      "name": "CartPage",
+      "path": "/cart",
+      "layout": "standalone"
+    },
+    {
+      "id": "checkout",
+      "name": "CheckoutPage",
+      "path": "/checkout",
+      "layout": "standalone"
+    },
+    {
+      "id": "livechat",
+      "name": "LivechatPage",
+      "path": "/livechat",
+      "layout": "standalone"
+    },
+    {
+      "id": "profile",
+      "name": "ProfilePage",
+      "path": "/profile",
+      "layout": "main"
+    },
+    {
+      "id": "search",
+      "name": "SearchPage",
+      "path": "/search",
+      "layout": "standalone"
+    },
+    {
+      "id": "wishlist",
+      "name": "WishlistPage",
+      "path": "/wishlist",
+      "layout": "main"
+    },
+    {
+      "id": "orders",
+      "name": "OrderPage",
+      "path": "/orders",
+      "layout": "standalone"
+    },
+    {
+      "id": "order-detail",
+      "name": "OrderDetailPage",
+      "path": "/orders/:id",
+      "layout": "standalone"
+    },
+    {
+      "id": "login",
+      "name": "LoginPage",
+      "path": "/login",
+      "layout": "standalone"
+    },
+    {
+      "id": "register",
+      "name": "RegisterPage",
+      "path": "/register",
+      "layout": "standalone"
+    },
+    {
+      "id": "not-found",
+      "name": "NotFoundPage",
+      "path": "*",
+      "layout": "standalone"
+    }
+  ]
+}
