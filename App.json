@@ -1,18 +1,20 @@
 {
   "app": {
-    "name": "My App",
-    "version": "1.3.0",
+    "name": "TRX App",
+    "version": "1.4.0",
     "platform": "web",
-    "framework": "React",
-    "buildTool": "Vite",
-    "language": "TypeScript"
+    "framework": "react",
+    "bundler": "vite",
+    "language": "typescript",
+    "mobileFirst": true
   },
   "layout": {
     "mode": "mobile",
     "maxWidth": "500px",
     "height": "100%",
     "theme": "light",
-    "primaryColor": "#2563EB"
+    "primaryColor": "#2563EB",
+    "designStyle": "iOS"
   },
   "layouts": {
     "main": {
@@ -60,7 +62,7 @@
   "components": {
     "header": {
       "name": "Header",
-      "title": "My App",
+      "title": "TRX App",
       "actions": [
         {
           "label": "Cart",
@@ -124,12 +126,12 @@
     {
       "name": "WishlistPage",
       "path": "/wishlist",
-      "layout": "MainLayout"
+      "layout": "StandaloneLayout"
     },
     {
       "name": "ProfilePage",
       "path": "/profile",
-      "layout": "MainLayout"
+      "layout": "StandaloneLayout"
     },
     {
       "name": "ProductPage",
@@ -168,7 +170,7 @@
     {
       "name": "LivechatPage",
       "path": "/livechat",
-      "layout": "StandaloneLayout",
+      "layout": "MainLayout",
       "bottomAction": {
         "content": "Message input",
         "actions": [
@@ -243,5 +245,6 @@
         ]
       }
     }
-  ]
+  ],
+  "pwa": true
 }
