@@ -21,6 +21,7 @@ export function RegisterPage() {
 
   const [fullName, setFullName] = useState('')
   const [phone, setPhone] = useState('')
+  const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
   const [confirmPassword, setConfirmPassword] = useState('')
   const [submitting, setSubmitting] = useState(false)
@@ -31,6 +32,7 @@ export function RegisterPage() {
 
     const cleanName = fullName.trim()
     const cleanPhone = phone.trim()
+    const cleanEmail = email.trim()
 
     if (!cleanName) {
       setError('Nama lengkap wajib diisi.')
@@ -38,6 +40,10 @@ export function RegisterPage() {
     }
     if (!cleanPhone) {
       setError('Nomor telepon wajib diisi.')
+      return
+    }
+    if (cleanEmail && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(cleanEmail)) {
+      setError('Format email tidak valid.')
       return
     }
     if (password.length < 8 || password.length > 128) {
@@ -56,6 +62,7 @@ export function RegisterPage() {
         full_name: cleanName,
         phone: cleanPhone,
         password,
+        ...(cleanEmail ? { email: cleanEmail } : {}),
       })
       navigate(redirectPath, { replace: true })
     } catch (err) {
@@ -113,6 +120,16 @@ export function RegisterPage() {
               placeholder="+60123456789"
               value={phone}
               onChange={(e) => setPhone(e.target.value)}
+            />
+
+            <Input
+              label="Email (Opsional)"
+              type="email"
+              inputMode="email"
+              autoComplete="email"
+              placeholder="nama@contoh.com"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
             />
 
             <Input

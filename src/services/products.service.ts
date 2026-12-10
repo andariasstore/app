@@ -1,15 +1,13 @@
-import { supabasePublishableKey, supabaseUrl } from '../lib/supabaseClient'
+import { ApiClientError, edgeRequest, isRecord } from '../lib/api-client'
+import type { ApiErrorCode } from '../types/api.types'
 import type {
   Product,
   ProductPagination,
+  ProductQueryParams,
   ProductsApiResponse,
 } from '../types/product'
 
-export type ProductServiceErrorCode =
-  | 'NETWORK'
-  | 'HTTP'
-  | 'INVALID_RESPONSE'
-  | 'ABORTED'
+export type ProductServiceErrorCode = ApiErrorCode
 
 export class ProductServiceError extends Error {
   code: ProductServiceErrorCode
@@ -27,124 +25,72 @@ export class ProductServiceError extends Error {
   }
 }
 
-const PRODUCTS_ENDPOINT = `${supabaseUrl}/functions/v1/app-get-products`
+const PRODUCTS_PATH = '/app-get-products'
 const DEFAULT_PAGE_LIMIT = 500
-const REQUEST_TIMEOUT_MS = 15000
 
 function isProductRecord(value: unknown): value is Product {
-  if (!value || typeof value !== 'object') return false
-  const record = value as Record<string, unknown>
-  const validId =
-    typeof record.id === 'number' || typeof record.id === 'string'
-  const validTitle = typeof record.title === 'string'
+  if (!isRecord(value)) return false
+  const validId = typeof value.id === 'number' || typeof value.id === 'string'
+  const validTitle = typeof value.title === 'string'
   const validPrice =
-    typeof record.price === 'number' || typeof record.price === 'string'
+    typeof value.price === 'number' || typeof value.price === 'string'
   return validId && validTitle && validPrice
 }
 
-export async function fetchProductsPage(options?: {
-  limit?: number
-  offset?: number
-  signal?: AbortSignal
-}): Promise<{ products: Product[]; pagination: ProductPagination }> {
+export async function fetchProductsPage(
+  options?: ProductQueryParams & { signal?: AbortSignal },
+): Promise<{ products: Product[]; pagination: ProductPagination }> {
   const limit = options?.limit ?? DEFAULT_PAGE_LIMIT
   const offset = options?.offset ?? 0
 
-  const url = new URL(PRODUCTS_ENDPOINT)
-  url.searchParams.set('limit', String(limit))
-  url.searchParams.set('offset', String(offset))
-
-  const controller = new AbortController()
-  const timeoutId = globalThis.setTimeout(() => controller.abort(), REQUEST_TIMEOUT_MS)
-
-  const externalSignal = options?.signal
-  const onExternalAbort = () => controller.abort()
-  if (externalSignal) {
-    if (externalSignal.aborted) {
-      globalThis.clearTimeout(timeoutId)
-      throw new ProductServiceError('Permintaan dibatalkan.', 'ABORTED')
-    }
-    externalSignal.addEventListener('abort', onExternalAbort, { once: true })
-  }
-
   try {
-    const response = await fetch(url.toString(), {
-      method: 'GET',
-      headers: {
-        apikey: supabasePublishableKey,
-        Accept: 'application/json',
+    const payload = await edgeRequest<Partial<ProductsApiResponse>>(
+      PRODUCTS_PATH,
+      {
+        method: 'GET',
+        query: {
+          limit,
+          offset,
+          product_type: options?.product_type,
+          item_group_id: options?.item_group_id,
+          q: options?.q,
+        },
+        signal: options?.signal,
       },
-      signal: controller.signal,
-    })
+    )
 
-    if (!response.ok) {
+    if (!isRecord(payload) || !Array.isArray(payload.data)) {
       throw new ProductServiceError(
-        `Gagal memuat katalog produk (HTTP ${response.status}).`,
-        'HTTP',
-        response.status,
-      )
-    }
-
-    let payload: unknown
-    try {
-      payload = await response.json()
-    } catch {
-      throw new ProductServiceError(
-        'Format respons katalog produk tidak valid.',
+        'Respons katalog produk tidak valid.',
         'INVALID_RESPONSE',
       )
     }
 
-    if (!payload || typeof payload !== 'object') {
-      throw new ProductServiceError(
-        'Respons katalog produk kosong atau tidak sesuai.',
-        'INVALID_RESPONSE',
-      )
-    }
-
-    const typedPayload = payload as Partial<ProductsApiResponse>
-    if (typedPayload.success === false || !Array.isArray(typedPayload.data)) {
-      throw new ProductServiceError(
-        typedPayload.error || 'Data produk tidak valid.',
-        'INVALID_RESPONSE',
-      )
-    }
-
-    const products = typedPayload.data.filter(isProductRecord)
+    const products = payload.data.filter(isProductRecord)
     const pagination: ProductPagination = {
-      total: typedPayload.pagination?.total ?? products.length,
-      limit: typedPayload.pagination?.limit ?? limit,
-      offset: typedPayload.pagination?.offset ?? offset,
-      has_more: Boolean(typedPayload.pagination?.has_more),
+      total: payload.pagination?.total ?? products.length,
+      limit: payload.pagination?.limit ?? limit,
+      offset: payload.pagination?.offset ?? offset,
+      has_more: Boolean(payload.pagination?.has_more),
     }
 
     return { products, pagination }
   } catch (error) {
-    if (error instanceof ProductServiceError) {
-      throw error
-    }
-    if (error instanceof DOMException && error.name === 'AbortError') {
-      if (externalSignal?.aborted) {
-        throw new ProductServiceError('Permintaan dibatalkan.', 'ABORTED')
-      }
-      throw new ProductServiceError(
-        'Waktu permintaan ke server produk habis. Silakan coba lagi.',
-        'NETWORK',
-      )
+    if (error instanceof ProductServiceError) throw error
+    if (error instanceof ApiClientError) {
+      throw new ProductServiceError(error.message, error.code, error.status)
     }
     throw new ProductServiceError(
       'Tidak dapat terhubung ke server produk. Periksa koneksi internet Anda.',
       'NETWORK',
     )
-  } finally {
-    globalThis.clearTimeout(timeoutId)
-    if (externalSignal) {
-      externalSignal.removeEventListener('abort', onExternalAbort)
-    }
   }
 }
 
 export async function fetchAllProducts(options?: {
+  product_type?: string
+  item_group_id?: string
+  q?: string
   signal?: AbortSignal
 }): Promise<{ products: Product[]; pagination: ProductPagination }> {
   const allProducts: Product[] = []
@@ -160,6 +106,9 @@ export async function fetchAllProducts(options?: {
     const { products, pagination } = await fetchProductsPage({
       limit: DEFAULT_PAGE_LIMIT,
       offset,
+      product_type: options?.product_type,
+      item_group_id: options?.item_group_id,
+      q: options?.q,
       signal: options?.signal,
     })
 

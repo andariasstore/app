@@ -1298,6 +1298,186 @@ a {
   line-height: 1;
 }
 
+/* ==========================================================================
+   Phase 7 — Checkout & Orders
+   ========================================================================== */
+
+.trx-checkout-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.trx-checkout-item__thumb {
+  width: 52px;
+  flex-shrink: 0;
+  border: 1px solid var(--trx-border);
+  border-radius: var(--trx-radius-sm);
+  overflow: hidden;
+}
+
+.trx-checkout-item__info {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.trx-checkout-item__title {
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.trx-checkout-item__meta {
+  font-size: 12px;
+  color: var(--trx-muted);
+}
+
+.trx-checkout-item__price {
+  font-size: 13px;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.trx-order-card-link {
+  color: inherit;
+}
+
+.trx-order-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.trx-order-card__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.trx-order-card__id {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--trx-text);
+}
+
+.trx-order-card__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--trx-muted);
+}
+
+.trx-order-card__bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-top: 6px;
+  border-top: 1px solid var(--trx-border);
+}
+
+.trx-order-card__total {
+  font-size: 15px;
+  font-weight: 700;
+}
+
+/* ==========================================================================
+   Phase 8 — Livechat & Realtime
+   ========================================================================== */
+
+.trx-chat-page {
+  gap: 10px;
+}
+
+.trx-chat-status-note {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 12px;
+  border-radius: var(--trx-radius-sm);
+  background: var(--trx-surface);
+  border: 1px solid var(--trx-border);
+  font-size: 12px;
+  color: var(--trx-text-secondary);
+}
+
+.trx-chat-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.trx-chat-row {
+  display: flex;
+}
+
+.trx-chat-row.is-mine {
+  justify-content: flex-end;
+}
+
+.trx-chat-row.is-theirs {
+  justify-content: flex-start;
+}
+
+.trx-chat-bubble {
+  max-width: 82%;
+  padding: 10px 12px;
+  border-radius: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  word-break: break-word;
+}
+
+.trx-chat-row.is-mine .trx-chat-bubble {
+  background: var(--trx-primary);
+  color: #ffffff;
+  border-bottom-right-radius: 4px;
+}
+
+.trx-chat-row.is-theirs .trx-chat-bubble {
+  background: var(--trx-surface);
+  color: var(--trx-text);
+  border: 1px solid var(--trx-border);
+  border-bottom-left-radius: 4px;
+}
+
+.trx-chat-bubble__text {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.4;
+  white-space: pre-wrap;
+}
+
+.trx-chat-bubble__media {
+  font-size: 12px;
+  text-decoration: underline;
+  color: inherit;
+}
+
+.trx-chat-bubble__time {
+  font-size: 10px;
+  opacity: 0.72;
+  align-self: flex-end;
+}
+
+/* ==========================================================================
+   Phase 9 — PWA & Offline
+   ========================================================================== */
+
+.trx-global-offline-wrap {
+  flex: 0 0 auto;
+  padding: 8px max(14px, var(--trx-safe-right)) 0 max(14px, var(--trx-safe-left));
+}
+
+
+
+
 
 
 

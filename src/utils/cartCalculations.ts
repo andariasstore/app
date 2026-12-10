@@ -18,6 +18,8 @@ export type ResolvedCartItem = {
 export type CartTotals = {
   itemCount: number
   subtotal: number
+  discount: number
+  shippingFee: number
   total: number
   currency: string
 }
@@ -46,7 +48,10 @@ export function resolveCartItems(
   return resolved
 }
 
-export function calculateCartTotals(items: ResolvedCartItem[]): CartTotals {
+export function calculateCartTotals(
+  items: ResolvedCartItem[],
+  options?: { discount?: number; shippingFee?: number },
+): CartTotals {
   let itemCount = 0
   let subtotal = 0
   let currency = 'MYR'
@@ -59,10 +64,16 @@ export function calculateCartTotals(items: ResolvedCartItem[]): CartTotals {
     }
   }
 
+  const discount = Math.max(0, Number(options?.discount ?? 0) || 0)
+  const shippingFee = Math.max(0, Number(options?.shippingFee ?? 0) || 0)
+  const total = Math.max(0, subtotal - discount + shippingFee)
+
   return {
     itemCount,
     subtotal,
-    total: subtotal,
+    discount,
+    shippingFee,
+    total,
     currency,
   }
 }

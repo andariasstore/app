@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react'
 import { BottomAction } from '../components/BottomAction'
 import { HeaderStandalone } from '../components/HeaderStandalone'
+import { NetworkStatusBanner } from '../components/NetworkStatusBanner'
 
 type StandaloneLayoutProps = {
   title: string
@@ -27,6 +28,7 @@ export function StandaloneLayout({
         fallbackPath={fallbackPath}
         onBack={onBack}
       />
+      <NetworkStatusBanner />
       <main className="trx-layout-content">{children}</main>
       {bottomAction ? <BottomAction>{bottomAction}</BottomAction> : null}
     </div>

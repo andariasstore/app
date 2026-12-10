@@ -41,6 +41,16 @@ export type ProductsApiResponse = {
   error?: string
 }
 
+export type ProductQueryParams = {
+  limit?: number
+  offset?: number
+  product_type?: string
+  item_group_id?: string
+  q?: string
+}
+
+export type AppProduct = Product
+
 export type ProductGroup = {
   groupId: string
   title: string

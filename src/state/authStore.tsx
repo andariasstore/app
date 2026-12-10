@@ -15,6 +15,7 @@ import {
   registerUser,
   updateProfile,
 } from '../services/auth.service'
+import { disconnectAllRealtime } from '../services/realtime.service'
 import type {
   AuthUser,
   LoginInput,
@@ -97,6 +98,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     setStatus('unauthenticated')
     setSessionExpired(expired)
     writeStoredSession(null)
+    void disconnectAllRealtime()
   }, [])
 
   const markSessionExpired = useCallback(() => {
@@ -160,11 +162,16 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   }, [])
 
   const register = useCallback(async (input: RegisterInput) => {
-    const session = await registerUser(input)
-    const resolvedUser = session.user ?? {
+    const createdUser = await registerUser(input)
+    const session = await loginUser({
       phone: input.phone.trim(),
-      full_name: input.full_name.trim(),
-    }
+      password: input.password,
+    })
+    const resolvedUser = session.user ??
+      createdUser ?? {
+        phone: input.phone.trim(),
+        full_name: input.full_name.trim(),
+      }
     setToken(session.token)
     setUser(resolvedUser)
     setStatus('authenticated')
