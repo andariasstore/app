@@ -3,81 +3,103 @@
   "app": {
     "name": "My App",
     "version": "1.2.0",
-    "description": "Mobile-first web application",
     "platform": "web",
-    "framework": "react",
-    "build": "vite",
-    "language": "typescript"
+    "framework": "React",
+    "buildTool": "Vite",
+    "language": "TypeScript"
   },
   "settings": {
     "layout": {
       "mode": "mobile",
       "maxWidth": 500,
-      "height": "100%",
-      "header": true,
-      "bottomNav": true
+      "height": "100%"
     },
     "theme": {
       "mode": "light",
       "primaryColor": "#2563EB"
     }
   },
-  "navigation": {
-    "type": "bottom",
-    "items": [
-      {
-        "id": "home",
-        "label": "Home",
-        "path": "/"
-      },
-      {
-        "id": "shop",
-        "label": "Shop",
-        "path": "/shop"
-      },
-      {
-        "id": "livechat",
-        "label": "Livechat",
-        "path": "/livechat"
-      }
-    ]
-  },
-  "header": {
-    "enabled": true,
-    "items": [
-      {
-        "id": "app",
-        "label": "My App"
-      },
-      {
-        "id": "cart",
-        "label": "Cart",
-        "path": "/cart"
-      },
-      {
-        "id": "profile",
-        "label": "Profile",
-        "path": "/profile"
-      }
-    ]
-  },
   "layouts": {
     "main": {
+      "id": "main",
       "name": "MainLayout",
       "components": [
         "Header",
         "Content",
         "BottomNav"
-      ]
+      ],
+      "bottomNav": true
     },
     "standalone": {
+      "id": "standalone",
       "name": "StandaloneLayout",
       "components": [
         "HeaderStandalone",
         "Content",
         "BottomAction"
       ],
-      "bottomAction": "optional"
+      "bottomAction": {
+        "enabled": true,
+        "mode": "hybrid",
+        "position": "fixed-bottom",
+        "optional": true
+      },
+      "bottomNav": false
+    }
+  },
+  "components": {
+    "header": {
+      "name": "Header",
+      "enabled": true,
+      "title": "My App",
+      "actions": [
+        {
+          "name": "Cart",
+          "path": "/cart"
+        },
+        {
+          "name": "Profile",
+          "path": "/profile"
+        }
+      ]
+    },
+    "headerStandalone": {
+      "name": "HeaderStandalone",
+      "mode": "shared",
+      "backButton": {
+        "enabled": true,
+        "behavior": "browser-history"
+      },
+      "pageTitle": "dynamic",
+      "rightAction": {
+        "enabled": true,
+        "optional": true
+      }
+    },
+    "bottomNav": {
+      "name": "BottomNav",
+      "items": [
+        {
+          "name": "Home",
+          "path": "/"
+        },
+        {
+          "name": "Shop",
+          "path": "/shop"
+        },
+        {
+          "name": "Livechat",
+          "path": "/livechat"
+        }
+      ]
+    },
+    "bottomAction": {
+      "name": "BottomAction",
+      "mode": "hybrid",
+      "sharedBase": true,
+      "customContentAllowed": true,
+      "optional": true,
+      "position": "fixed-bottom"
     }
   },
   "pages": [
@@ -94,28 +116,10 @@
       "layout": "main"
     },
     {
-      "id": "product",
-      "name": "ProductPage",
-      "path": "/product/:id",
-      "layout": "standalone"
-    },
-    {
-      "id": "cart",
-      "name": "CartPage",
-      "path": "/cart",
-      "layout": "standalone"
-    },
-    {
-      "id": "checkout",
-      "name": "CheckoutPage",
-      "path": "/checkout",
-      "layout": "standalone"
-    },
-    {
-      "id": "livechat",
-      "name": "LivechatPage",
-      "path": "/livechat",
-      "layout": "standalone"
+      "id": "wishlist",
+      "name": "WishlistPage",
+      "path": "/wishlist",
+      "layout": "main"
     },
     {
       "id": "profile",
@@ -124,46 +128,115 @@
       "layout": "main"
     },
     {
+      "id": "product",
+      "name": "ProductPage",
+      "path": "/product/:id",
+      "layout": "standalone",
+      "bottomAction": {
+        "mode": "shared",
+        "content": ["ProductActions"],
+        "actions": ["AddToCart", "BuyNow"]
+      }
+    },
+    {
+      "id": "cart",
+      "name": "CartPage",
+      "path": "/cart",
+      "layout": "standalone",
+      "bottomAction": {
+        "mode": "shared",
+        "content": ["TotalBelanja"],
+        "actions": ["Checkout"]
+      }
+    },
+    {
+      "id": "checkout",
+      "name": "CheckoutPage",
+      "path": "/checkout",
+      "layout": "standalone",
+      "bottomAction": {
+        "mode": "shared",
+        "content": ["TotalPembayaran"],
+        "actions": ["PlaceOrder"]
+      }
+    },
+    {
+      "id": "livechat",
+      "name": "LivechatPage",
+      "path": "/livechat",
+      "layout": "standalone",
+      "bottomAction": {
+        "mode": "shared",
+        "content": ["MessageInput"],
+        "actions": ["SendMessage"]
+      },
+      "bottomNav": true
+    },
+    {
       "id": "search",
       "name": "SearchPage",
       "path": "/search",
-      "layout": "standalone"
-    },
-    {
-      "id": "wishlist",
-      "name": "WishlistPage",
-      "path": "/wishlist",
-      "layout": "main"
+      "layout": "standalone",
+      "bottomAction": {
+        "mode": "shared",
+        "content": ["SearchInput"],
+        "actions": ["Search"]
+      }
     },
     {
       "id": "orders",
       "name": "OrderPage",
       "path": "/orders",
-      "layout": "standalone"
+      "layout": "standalone",
+      "bottomAction": {
+        "mode": "shared",
+        "content": ["StatusFilter"],
+        "actions": ["Filter", "OrderAction"]
+      }
     },
     {
       "id": "order-detail",
       "name": "OrderDetailPage",
       "path": "/orders/:id",
-      "layout": "standalone"
+      "layout": "standalone",
+      "bottomAction": {
+        "mode": "shared",
+        "content": ["OrderStatus"],
+        "actions": ["PrimaryOrderAction"]
+      }
     },
     {
       "id": "login",
       "name": "LoginPage",
       "path": "/login",
-      "layout": "standalone"
+      "layout": "standalone",
+      "bottomAction": {
+        "mode": "shared",
+        "content": ["LoginAction"],
+        "actions": ["Login"]
+      }
     },
     {
       "id": "register",
       "name": "RegisterPage",
       "path": "/register",
-      "layout": "standalone"
+      "layout": "standalone",
+      "bottomAction": {
+        "mode": "shared",
+        "content": ["RegisterAction"],
+        "actions": ["Register"]
+      }
     },
     {
       "id": "not-found",
       "name": "NotFoundPage",
       "path": "*",
-      "layout": "standalone"
+      "layout": "standalone",
+      "bottomAction": {
+        "mode": "shared",
+        "content": ["HomeNavigation"],
+        "actions": ["BackToHome"]
+      }
     }
   ]
 }
