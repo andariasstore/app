@@ -1,23 +1,18 @@
-
 {
   "app": {
     "name": "My App",
-    "version": "1.2.0",
+    "version": "1.3.0",
     "platform": "web",
     "framework": "React",
     "buildTool": "Vite",
     "language": "TypeScript"
   },
-  "settings": {
-    "layout": {
-      "mode": "mobile",
-      "maxWidth": 500,
-      "height": "100%"
-    },
-    "theme": {
-      "mode": "light",
-      "primaryColor": "#2563EB"
-    }
+  "layout": {
+    "mode": "mobile",
+    "maxWidth": "500px",
+    "height": "100%",
+    "theme": "light",
+    "primaryColor": "#2563EB"
   },
   "layouts": {
     "main": {
@@ -28,7 +23,15 @@
         "Content",
         "BottomNav"
       ],
-      "bottomNav": true
+      "bottomNav": true,
+      "display": "flex",
+      "flexDirection": "column",
+      "height": "100%",
+      "content": {
+        "flex": "1",
+        "minHeight": "0",
+        "overflowY": "auto"
+      }
     },
     "standalone": {
       "id": "standalone",
@@ -41,201 +44,204 @@
       "bottomAction": {
         "enabled": true,
         "mode": "hybrid",
-        "position": "fixed-bottom",
         "optional": true
       },
-      "bottomNav": false
+      "bottomNav": false,
+      "display": "flex",
+      "flexDirection": "column",
+      "height": "100%",
+      "content": {
+        "flex": "1",
+        "minHeight": "0",
+        "overflowY": "auto"
+      }
     }
   },
   "components": {
     "header": {
       "name": "Header",
-      "enabled": true,
       "title": "My App",
       "actions": [
         {
-          "name": "Cart",
+          "label": "Cart",
           "path": "/cart"
         },
         {
-          "name": "Profile",
+          "label": "Profile",
           "path": "/profile"
         }
       ]
-    },
-    "headerStandalone": {
-      "name": "HeaderStandalone",
-      "mode": "shared",
-      "backButton": {
-        "enabled": true,
-        "behavior": "browser-history"
-      },
-      "pageTitle": "dynamic",
-      "rightAction": {
-        "enabled": true,
-        "optional": true
-      }
     },
     "bottomNav": {
       "name": "BottomNav",
       "items": [
         {
-          "name": "Home",
+          "label": "Home",
           "path": "/"
         },
         {
-          "name": "Shop",
+          "label": "Shop",
           "path": "/shop"
         },
         {
-          "name": "Livechat",
+          "label": "Livechat",
           "path": "/livechat"
         }
       ]
+    },
+    "headerStandalone": {
+      "name": "HeaderStandalone",
+      "backButton": {
+        "enabled": true,
+        "action": "browser-history"
+      },
+      "title": {
+        "mode": "dynamic"
+      },
+      "rightAction": {
+        "optional": true
+      }
     },
     "bottomAction": {
       "name": "BottomAction",
       "mode": "hybrid",
       "sharedBase": true,
       "customContentAllowed": true,
-      "optional": true,
-      "position": "fixed-bottom"
+      "optional": true
     }
   },
   "pages": [
     {
-      "id": "home",
       "name": "HomePage",
       "path": "/",
-      "layout": "main"
+      "layout": "MainLayout"
     },
     {
-      "id": "shop",
       "name": "ShopPage",
       "path": "/shop",
-      "layout": "main"
+      "layout": "MainLayout"
     },
     {
-      "id": "wishlist",
       "name": "WishlistPage",
       "path": "/wishlist",
-      "layout": "main"
+      "layout": "MainLayout"
     },
     {
-      "id": "profile",
       "name": "ProfilePage",
       "path": "/profile",
-      "layout": "main"
+      "layout": "MainLayout"
     },
     {
-      "id": "product",
       "name": "ProductPage",
       "path": "/product/:id",
-      "layout": "standalone",
+      "layout": "StandaloneLayout",
       "bottomAction": {
-        "mode": "shared",
-        "content": ["ProductActions"],
-        "actions": ["AddToCart", "BuyNow"]
+        "content": "Product actions",
+        "actions": [
+          "Add to Cart",
+          "Buy Now"
+        ]
       }
     },
     {
-      "id": "cart",
       "name": "CartPage",
       "path": "/cart",
-      "layout": "standalone",
+      "layout": "StandaloneLayout",
       "bottomAction": {
-        "mode": "shared",
-        "content": ["TotalBelanja"],
-        "actions": ["Checkout"]
+        "content": "Total Belanja",
+        "actions": [
+          "Checkout"
+        ]
       }
     },
     {
-      "id": "checkout",
       "name": "CheckoutPage",
       "path": "/checkout",
-      "layout": "standalone",
+      "layout": "StandaloneLayout",
       "bottomAction": {
-        "mode": "shared",
-        "content": ["TotalPembayaran"],
-        "actions": ["PlaceOrder"]
+        "content": "Total Pembayaran",
+        "actions": [
+          "Place Order"
+        ]
       }
     },
     {
-      "id": "livechat",
       "name": "LivechatPage",
       "path": "/livechat",
-      "layout": "standalone",
+      "layout": "StandaloneLayout",
+      "bottomNav": true,
       "bottomAction": {
-        "mode": "shared",
-        "content": ["MessageInput"],
-        "actions": ["SendMessage"]
-      },
-      "bottomNav": true
+        "content": "Message input",
+        "actions": [
+          "Send Message"
+        ]
+      }
     },
     {
-      "id": "search",
       "name": "SearchPage",
       "path": "/search",
-      "layout": "standalone",
+      "layout": "StandaloneLayout",
       "bottomAction": {
-        "mode": "shared",
-        "content": ["SearchInput"],
-        "actions": ["Search"]
+        "content": "Search input",
+        "actions": [
+          "Search"
+        ]
       }
     },
     {
-      "id": "orders",
       "name": "OrderPage",
       "path": "/orders",
-      "layout": "standalone",
+      "layout": "StandaloneLayout",
       "bottomAction": {
-        "mode": "shared",
-        "content": ["StatusFilter"],
-        "actions": ["Filter", "OrderAction"]
+        "content": "Status filter",
+        "actions": [
+          "Filter",
+          "OrderAction"
+        ]
       }
     },
     {
-      "id": "order-detail",
       "name": "OrderDetailPage",
       "path": "/orders/:id",
-      "layout": "standalone",
+      "layout": "StandaloneLayout",
       "bottomAction": {
-        "mode": "shared",
-        "content": ["OrderStatus"],
-        "actions": ["PrimaryOrderAction"]
+        "content": "Order status",
+        "actions": [
+          "PrimaryOrderAction"
+        ]
       }
     },
     {
-      "id": "login",
       "name": "LoginPage",
       "path": "/login",
-      "layout": "standalone",
+      "layout": "StandaloneLayout",
       "bottomAction": {
-        "mode": "shared",
-        "content": ["LoginAction"],
-        "actions": ["Login"]
+        "content": "LoginAction",
+        "actions": [
+          "Login"
+        ]
       }
     },
     {
-      "id": "register",
       "name": "RegisterPage",
       "path": "/register",
-      "layout": "standalone",
+      "layout": "StandaloneLayout",
       "bottomAction": {
-        "mode": "shared",
-        "content": ["RegisterAction"],
-        "actions": ["Register"]
+        "content": "RegisterAction",
+        "actions": [
+          "Register"
+        ]
       }
     },
     {
-      "id": "not-found",
       "name": "NotFoundPage",
       "path": "*",
-      "layout": "standalone",
+      "layout": "StandaloneLayout",
       "bottomAction": {
-        "mode": "shared",
-        "content": ["HomeNavigation"],
-        "actions": ["BackToHome"]
+        "content": "HomeNavigation",
+        "actions": [
+          "BackToHome"
+        ]
       }
     }
   ]
